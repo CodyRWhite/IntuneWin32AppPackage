@@ -1,0 +1,39 @@
+name: Problem
+description: Packaging fails, the package doesn't work in Intune, or something differs from the README.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Thanks for helping! Leave out tenant and subscription IDs, keys, and names of people, companies and servers, also in
+        paths and pictures. Don't attach installers or `.intunewin` packages: a package holds its own encryption key.
+  - type: input
+    id: version
+    attributes:
+      label: Module Version
+      description: The version or the commit you cloned.
+      placeholder: 0.0.1, commit aeffa25
+    validations:
+      required: true
+  - type: input
+    id: powershell
+    attributes:
+      label: PowerShell and Windows Version
+      description: "`$PSVersionTable.PSVersion` shows the first one, `winver` the second."
+      placeholder: 5.1.26100.1, Windows 11 24H2
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Script or Command
+      description: The part of your script that calls the module, plus the type of setup file (`.msi`, `.exe`, ...) and the rough size of the source folder.
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: What Happened
+      description: Copy the text of the message, best from a run with `-Verbose`, and say what you expected. If the problem shows up in Intune, name the step.
+    validations:
+      required: true
