@@ -1,0 +1,19 @@
+# secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+*.local.*
+
+# local work
+CLAUDE.md
+.private/
+.worktrees/
+
+# languages and systems
+__pycache__/
+.venv/
+node_modules/
+.DS_Store

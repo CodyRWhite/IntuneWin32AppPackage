@@ -1,9 +1,37 @@
-# IntuneWin32AppPackage
+<h1 align="center">IntuneWin32AppPackage</h1>
+
+<p align="center">
+  <a href="https://github.com/CodyRWhite/IntuneWin32AppPackage/actions/workflows/checks.yml"><img alt="Checks" src="https://github.com/CodyRWhite/IntuneWin32AppPackage/actions/workflows/checks.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/CodyRWhite/IntuneWin32AppPackage"></a>
+  <img alt="Version 0.0.1" src="https://img.shields.io/badge/version-0.0.1-lightgrey">
+  <img alt="PowerShell 5.1" src="https://img.shields.io/badge/PowerShell-5.1-4468BB">
+  <img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows-4468BB">
+</p>
 
 Packaging Win32 apps for Intune from a script shouldn't need a separate tool that trips up your automation. IntuneWin32AppPackage is a PowerShell module that builds the `.intunewin` file itself, without [IntuneWinAppUtil](https://github.com/microsoft/Microsoft-Win32-Content-Prep-Tool).
 
-It has one function so far:
-- New-IntuneWin32AppPackage
+## What's in It
+
+| Part | What it is |
+|---|---|
+| `New-IntuneWin32AppPackage` | The one function so far: a folder goes in, a `.intunewin` file comes out. Source in [Public](Public). |
+| [Private](Private) | Helpers for encryption, file and MSI details, and the manifest. |
+| [IntuneWin32AppPackage.psd1](IntuneWin32AppPackage.psd1) | The module manifest you import. |
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A[Source folder] --> B[Zip]
+    B --> C[Encrypt]
+    C --> D[Add Detection.xml]
+    D --> E[.intunewin file]
+```
+
+## Status
+
+Version 0.0.1, with one function. There are no automated tests: the checks on pull requests only make sure that the
+PowerShell files parse and that the repository's links work.
 
 ## What You Need
 
@@ -56,6 +84,11 @@ For `.msi` files the package metadata includes the MSI details, such as product 
 Here's a run with `-Verbose`:
 
 ![image](https://github.com/CodyRWhite/IntuneWin32AppPackage/assets/56890437/24d46037-d2d5-4cec-bd51-ce165b7233e1)
+
+## Contributing and Security
+
+- **Ideas and bugs** are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how a change gets in.
+- **Security problems** go in private: see [SECURITY.md](SECURITY.md).
 
 ## License
 

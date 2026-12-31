@@ -1,0 +1,11 @@
+# Add an entry when the first code of a kind comes in, for example pip, npm or nuget with its folder.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]
